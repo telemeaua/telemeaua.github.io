@@ -1,0 +1,33 @@
+baseURL = "https://telemeaua.github.io/"
+title = "Telemeaua cea mai bună"
+theme = "hugo-bearblog"
+locale = "en-US"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+ignoreErrors = ["error-disable-taxonomy"]
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[permalinks.page]
+  blog = "/:slugorcontentbasename/"
+
+[params]
+  title = "Telemeaua cea mai bună"
+  description = "Notes and essays."
+  email = "rares.teposu@gmail.com"
+  dateFormat = "2006-01-02"
+  hideMadeWithLine = true
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]

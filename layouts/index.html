@@ -1,0 +1,64 @@
+{{ define "title" }}{{ .Site.Title }}{{ end }}
+{{ define "main" }}
+{{ .Content }}
+<input type="search" id="blog-search" class="blog-search" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
+<ul class="blog-posts" id="blog-posts">
+  {{ range (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+  <li data-url="{{ .RelPermalink }}">
+    <span>
+      <time datetime='{{ .Date.Format "2006-01-02" }}'>
+        {{ .Date.Format (default "2006-01-02" .Site.Params.dateFormat) }}
+      </time>
+    </span>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </li>
+  {{ else }}
+  <li>No posts yet.</li>
+  {{ end }}
+</ul>
+<p id="search-empty" hidden>No matching posts.</p>
+<script>
+(function () {
+  const input = document.getElementById('blog-search');
+  const items = Array.from(document.querySelectorAll('#blog-posts li[data-url]'));
+  const empty = document.getElementById('search-empty');
+  if (!input || !items.length) return;
+  let index = null;
+  let loading = null;
+
+  function loadIndex() {
+    if (index) return Promise.resolve(index);
+    if (!loading) {
+      loading = fetch('{{ "index.json" | relURL }}')
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (data) {
+          index = new Map(data.map(function (p) {
+            return [p.url, (p.title + ' ' + p.text).toLowerCase()];
+          }));
+          return index;
+        })
+        .catch(function () { return new Map(); });
+    }
+    return loading;
+  }
+
+  function filter() {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) {
+      const hay = index ? (index.get(li.dataset.url) || li.textContent.toLowerCase()) : li.textContent.toLowerCase();
+      const match = !q || hay.includes(q);
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    empty.hidden = shown > 0;
+  }
+
+  input.addEventListener('focus', loadIndex, { once: true });
+  input.addEventListener('input', function () {
+    filter();
+    if (!index && input.value.trim()) loadIndex().then(filter);
+  });
+})();
+</script>
+{{ end }}

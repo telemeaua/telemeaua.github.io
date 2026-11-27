@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 76" width="420" height="76">
+  <rect width="420" height="76" fill="#ffffff"/>
+  <g fill="none" stroke="#222222" stroke-width="1.5">
+    <rect x="12" y="16" width="104" height="44" rx="3"/>
+    <rect x="158" y="16" width="104" height="44" rx="3"/>
+    <rect x="304" y="16" width="104" height="44" rx="3"/>
+    <line x1="116" y1="38" x2="150" y2="38"/>
+    <line x1="262" y1="38" x2="296" y2="38"/>
+  </g>
+  <g fill="#222222">
+    <polygon points="156,38 148,34 148,42"/>
+    <polygon points="302,38 294,34 294,42"/>
+  </g>
+  <g fill="#222222" font-family="Charter, Georgia, serif" font-size="14" text-anchor="middle">
+    <text x="64" y="43">Idea</text>
+    <text x="210" y="43">Draft</text>
+    <text x="356" y="43">Publish</text>
+  </g>
+</svg>

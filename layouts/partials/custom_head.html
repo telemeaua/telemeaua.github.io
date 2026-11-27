@@ -1,0 +1,143 @@
+{{- $content := .Content -}}
+{{- if .Page.Store.Get "hasMath" -}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+{{- end -}}
+{{- if findRE `class="chroma"|<pre` $content -}}
+<link rel="stylesheet" href="{{ "syntax.css" | relURL }}">
+{{- end -}}
+<style>
+  :root {
+    --width: 40rem;
+    --font-main: 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    --font-secondary: 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    --font-scale: 1.1rem;
+    --background-color: #fcfcfa;
+    --heading-color: #161616;
+    --text-color: #262626;
+    --muted-color: #666;
+    --link-color: #1d5bbf;
+    --visited-color: #5b4397;
+    --blockquote-color: #444;
+    --code-bg: #f2f2ee;
+    --border-color: #ddd;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #161618;
+      --heading-color: #f0f0f2;
+      --text-color: #d8d8dc;
+      --muted-color: #96969e;
+      --link-color: #7ab0ff;
+      --visited-color: #b497ff;
+      --blockquote-color: #b8b8c0;
+      --code-bg: #222226;
+      --border-color: #333338;
+    }
+  }
+
+  body {
+    line-height: 1.68;
+    padding: 2.5rem 1.25rem;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.3;
+    margin-top: 1.8rem;
+  }
+
+  .title h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+
+  time, code, pre {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+
+  time {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+  }
+
+  code {
+    background: var(--code-bg);
+    padding: 0.12em 0.32em;
+    font-size: 0.88em;
+  }
+
+  pre {
+    background: var(--code-bg);
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    border-radius: 4px;
+    line-height: 1.45;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  blockquote {
+    border-left: 2px solid var(--border-color);
+  }
+
+  hr {
+    border-top: 1px solid var(--border-color);
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
+
+  ul.blog-posts li {
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 auto;
+  }
+
+  ul.blog-posts li[hidden] {
+    display: none;
+  }
+
+  .blog-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.65rem;
+    margin: 0.5rem 0 1.25rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+  }
+
+  .blog-search:focus {
+    outline: none;
+    border-color: var(--link-color);
+  }
+
+  .post-reply {
+    margin-top: 2.5rem;
+  }
+
+  footer {
+    text-align: left;
+    color: var(--muted-color);
+    border-top: 1px solid var(--border-color);
+    margin-top: 3rem;
+    padding: 1.25rem 0;
+  }
+</style>

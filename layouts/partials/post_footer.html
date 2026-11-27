@@ -1,0 +1,5 @@
+{{ if eq .Type "blog" }}
+<p class="post-reply">
+  <a href="mailto:{{ .Site.Params.email }}?subject={{ printf "Re: %s" .Title }}">Reply via email</a>
+</p>
+{{ end }}
