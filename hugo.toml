@@ -16,6 +16,8 @@ ignoreErrors = ["error-disable-taxonomy"]
   title = "Telemeaua cea mai bună"
   description = "Notes and essays."
   email = "rares.teposu@gmail.com"
+  phone = "+40773964590"
+  whatsapp = "40773964590"
   dateFormat = "2006-01-02"
   hideMadeWithLine = true
 
