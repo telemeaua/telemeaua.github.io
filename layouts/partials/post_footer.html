@@ -1,5 +1,5 @@
 {{ if eq .Type "blog" }}
 <p class="post-reply">
-  <a href="mailto:{{ .Site.Params.email }}?subject={{ printf "Re: %s" .Title }}">Reply via email</a> · <a href="tel:{{ .Site.Params.phone }}">Phone</a> · <a href="https://wa.me/{{ .Site.Params.whatsapp }}">WhatsApp</a>
+  If you want to comment, you can <a href="mailto:{{ .Site.Params.email }}?subject={{ printf "Re: %s" .Title }}">email me here</a>
 </p>
 {{ end }}
