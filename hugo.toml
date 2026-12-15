@@ -1,7 +1,7 @@
 baseURL = "https://telemeaua.github.io/"
 title = "Telemeaua cea mai bună"
 theme = "hugo-bearblog"
-locale = "en-US"
+locale = "ro-RO"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 ignoreErrors = ["error-disable-taxonomy"]
@@ -14,7 +14,7 @@ ignoreErrors = ["error-disable-taxonomy"]
 
 [params]
   title = "Telemeaua cea mai bună"
-  description = "Notes and essays."
+  description = "Note și eseuri."
   email = "rares.teposu@gmail.com"
   phone = "+40773964590"
   whatsapp = "40773964590"

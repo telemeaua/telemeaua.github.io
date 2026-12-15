@@ -1,7 +1,7 @@
 {{ define "title" }}{{ .Site.Title }}{{ end }}
 {{ define "main" }}
 {{ .Content }}
-<input type="search" id="blog-search" class="blog-search" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
+<input type="search" id="blog-search" class="blog-search" placeholder="Caută articole..." aria-label="Caută articole" autocomplete="off">
 <ul class="blog-posts" id="blog-posts">
   {{ range (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
   <li data-url="{{ .RelPermalink }}">
@@ -13,10 +13,10 @@
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
   </li>
   {{ else }}
-  <li>No posts yet.</li>
+  <li>Niciun articol încă.</li>
   {{ end }}
 </ul>
-<p id="search-empty" hidden>No matching posts.</p>
+<p id="search-empty" hidden>Niciun articol găsit.</p>
 <script>
 (function () {
   const input = document.getElementById('blog-search');
